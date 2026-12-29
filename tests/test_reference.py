@@ -269,6 +269,42 @@ def test_four_light_phases_and_lamp(page):
     assert float(page.locator("#moon").get_attribute("opacity")) >= 0.5
 
 
+def test_visual_motion_groups_are_wired(page):
+    groups = page.evaluate(
+        """() => {
+            const names = s => getComputedStyle(document.querySelector(s)).animationName;
+            return {
+                anemone: document.querySelectorAll('.anemone-tentacles').length,
+                kelpA: document.querySelectorAll('.kelp-a').length,
+                kelpB: document.querySelectorAll('.kelp-b').length,
+                waves: document.querySelectorAll('.wave-v').length,
+                anemoneName: names('.anemone-tentacles'),
+                kelpAName: names('.kelp-a'),
+                kelpBName: names('.kelp-b'),
+                waveName: names('.wave-v')
+            };
+        }"""
+    )
+    assert groups["anemone"] >= 1, groups
+    assert groups["kelpA"] >= 1 and groups["kelpB"] >= 1, groups
+    assert groups["waves"] == 3, groups
+    assert groups["anemoneName"] == "anemone-breathe", groups
+    assert groups["kelpAName"] == "kelp-sway", groups
+    assert groups["kelpBName"] == "kelp-sway-b", groups
+    assert groups["waveName"] == "wave-drift", groups
+
+
+def test_lamp_boundaries_are_strict(page):
+    cases = ((6.49, "0.88", True), (6.5, "0", False), (16.75, "0", False), (16.76, "0.88", True))
+    for hour, expected, bright in cases:
+        set_time(page, hour)
+        got = float(page.locator("#lamp-glow").get_attribute("opacity"))
+        if bright:
+            assert got >= 0.5, (hour, got)
+        else:
+            assert got <= 0.01, (hour, got)
+
+
 def test_waterline_line_label_and_scale_move(page):
     positions = []
     for hour in (5.0, 12.0, 18.0, 23.0):
@@ -350,6 +386,53 @@ def test_no_horizontal_overflow_at_three_breakpoints(page):
         assert sizes["bodyW"] <= sizes["vw"], (width, sizes)
         if width == 1440:
             assert sizes["docH"] <= 900, sizes
+
+
+def test_mobile_plate_has_readable_legend(page):
+    page.set_viewport_size({"width": 390, "height": 844})
+    page.wait_for_timeout(80)
+    legend = page.locator("#plate-legend")
+    assert legend.is_visible()
+    text = legend.inner_text()
+    assert "1–6" in text and "0.5–2.0" in text
+    assert "物种栏" in text
+    page.set_viewport_size(VIEW)
+    page.wait_for_timeout(80)
+    assert not page.locator("#plate-legend").is_visible()
+
+
+def test_inactive_species_text_has_readable_contrast(page):
+    result = page.evaluate(
+        """() => {
+            function rgb(value) {
+                return value.match(/[0-9.]+/g).slice(0, 3).map(Number);
+            }
+            function lum(channels) {
+                return channels.map(v => {
+                    v = v / 255;
+                    return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+                }).reduce((a, v, i) => a + v * [0.2126, 0.7152, 0.0722][i], 0);
+            }
+            function ratio(color) {
+                const a = lum(rgb(color));
+                const b = lum([241, 231, 211]);
+                return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+            }
+            const button = document.querySelector('[data-species-id="mullet"]');
+            const name = button.querySelector('.species-name');
+            const state = button.querySelector('.species-state');
+            return {
+                classes: button.className,
+                nameColor: getComputedStyle(name).color,
+                stateColor: getComputedStyle(state).color,
+                nameRatio: ratio(getComputedStyle(name).color),
+                stateRatio: ratio(getComputedStyle(state).color)
+            };
+        }"""
+    )
+    assert "is-inactive" in result["classes"], result
+    assert result["nameRatio"] >= 4.5, result
+    assert result["stateRatio"] >= 4.5, result
 
 
 def test_interactive_targets_are_at_least_44px(page):

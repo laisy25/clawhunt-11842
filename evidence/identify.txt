@@ -1,24 +1,24 @@
 {
   "task": "潮线以上 · ClawHunt #11842",
   "files": {
-    "brief/brief.md": "2a8a2e6bf541d7a32929e8fe2a9084439cd97a2f32f42fc2a63a28fcbf6200f8",
+    "brief/brief.md": "a74fa635284fcefb454908e6cab720f0b2d50a2f8c7ac2d9613cbd744b1111de",
     "materials/tide.csv": "38be236ca9730c0d1d8ff0b2276ed2ae6972ae8c4b6a0effc27f0a0cd27be22b",
     "materials/species.json": "d5b067f1711d3a72f18af12226936ea06bfe679f551707179bebae040d6a52c1",
-    "materials/scene-spec.json": "e82554c2513876770bd0e8cf2c5631147c804be7ff075b60ff11f64347b68807",
+    "materials/scene-spec.json": "09b9ca29fa4962ab2b379af419dd5f8444e7fc7d9fe9ec36c166650add134656",
     "materials/art-direction.md": "a7b5f5147151f7fba5b947adf1c3af710d5e726e74a3d4280aaee10a87304bed",
-    "reference/index.html": "080123336abc3fd46b95fea8d65794f39e8921e19612f51758f211f79e2dc765",
-    "reference/styles.css": "25878e169e1ced6d562313c2b5c969760029d04bd35dabdda82e7201d445b49b",
+    "reference/index.html": "bac125b62776549ddcb93cb683acc62e86d1ecd189d6e71e026196046e2bc5f4",
+    "reference/styles.css": "74ddf2d3ea47b7280e5da5dbfe404e0046ea2fb2207cd732421051e7d0d80020",
     "reference/src/tide.js": "510a044d3a1edf76f95173f6e77b36217f72d5dffb086ef4f4672bb2b6957f1d",
-    "reference/src/scene.js": "744bbfee57a746956611e2ffbc7b5c305b7cefe2db85f79344a89a62d8396af7",
+    "reference/src/scene.js": "2f76a4ea93515f541e7cb97bc351ea7f666c610cf2ea4da48226c25a2ee56fd8",
     "reference/src/app.js": "8331ea0bf19296185c71d64ae3fee3125d171a12095eee8b303bd2a79fa6d5dc",
     "reference/data/tide.js": "12a11a6577f536bfaaef9c10819247da57f957ce3aa934c35c23a8a1d44b8560",
     "reference/data/species.js": "0dd6371c3b39c4b1a6cc7a34ad5459f04a226bf8e0148ce06e5e2cf1f5362002",
-    "rubric/RUBRIC.md": "0e6eabc61b6e9989e9bc102ef4fe67bcb5d1a4b1424515757ed5541f203a56d7"
+    "rubric/RUBRIC.md": "8377b7ec1c9b12ecdea757db5c4242a6e6a9013955ebcb0c19819660d2de9183"
   },
   "key": {
-    "brief": "2a8a2e6bf541d7a32929e8fe2a9084439cd97a2f32f42fc2a63a28fcbf6200f8",
+    "brief": "a74fa635284fcefb454908e6cab720f0b2d50a2f8c7ac2d9613cbd744b1111de",
     "tide": "38be236ca9730c0d1d8ff0b2276ed2ae6972ae8c4b6a0effc27f0a0cd27be22b",
     "species": "d5b067f1711d3a72f18af12226936ea06bfe679f551707179bebae040d6a52c1",
-    "combined": "c775b7a94005d881ede88d3a9476e951d2d7c10e587320c09cb8bc07579c0ee8"
+    "combined": "8afe1f1a1074a0c8b089d41dc4bb310acc8998091fd6767a18e303930896cb24"
   }
 }

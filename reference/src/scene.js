@@ -346,8 +346,10 @@
         fillPath(fillLayer, blob, "#c47742", { opacity: "0.34" });
       });
       var kelpFill = [[660, 923], [650, 889], [666, 856], [676, 827], [682, 858], [673, 893], [686, 925]];
-      fillPath(fillLayer, kelpFill, "#3f5e4e", { opacity: "0.75" });
-      fillPath(fillLayer, [[685, 925], [690, 895], [705, 864], [712, 832], [717, 868], [703, 903], [708, 929]], "#345547", { opacity: "0.7" });
+      var kelpFillA = el("g", { class: "kelp-a" }, fillLayer);
+      var kelpFillB = el("g", { class: "kelp-b" }, fillLayer);
+      fillPath(kelpFillA, kelpFill, "#3f5e4e", { opacity: "0.75" });
+      fillPath(kelpFillB, [[685, 925], [690, 895], [705, 864], [712, 832], [717, 868], [703, 903], [708, 929]], "#345547", { opacity: "0.7" });
     })();
 
     // Species fills.
@@ -371,7 +373,7 @@
     // Dynamic water line and its hand-drawn ripple sets.
     refs.waterTop = el("g", { id: "water-top", transform: "translate(0 914)" }, art);
     for (var w = 0; w < 3; w += 1) {
-      var waveSet = el("g", { class: "wave-set wave-set-" + w }, refs.waterTop);
+      var waveSet = el("g", { class: "wave-v wave-set wave-set-" + w }, refs.waterTop);
       buildWaves(waveSet, w + 1);
     }
     refs.waveSets = [
@@ -546,12 +548,14 @@
       line([[153, 641], [199, 630], [243, 645], [286, 636]], s + 96, 0.75, 0.65, C.inkSoft, 0.24);
       line([[329, 702], [379, 688], [425, 706]], s + 97, 0.75, 0.6, C.inkSoft, 0.24);
 
-      // more reeds/kelp at the lower right
-      line([[672, 916], [665, 884], [675, 855], [667, 827]], s + 86, 0.65, 1.15, "#3c5f50", 0.85);
-      line([[689, 925], [700, 890], [692, 861], [704, 829]], s + 87, 0.65, 1.1, "#3c5f50", 0.8);
-      line([[653, 928], [646, 898], [652, 872]], s + 88, 0.65, 0.95, "#3c5f50", 0.75);
-      line([[711, 929], [718, 904], [712, 882], [722, 859]], s + 89, 0.55, 0.95, "#3c5f50", 0.74);
-      line([[636, 925], [630, 903], [638, 882]], s + 85, 0.55, 0.85, "#3c5f50", 0.7);
+      // more reeds/kelp at the lower right; two slow-sway groups
+      var kelpInkA = el("g", { class: "kelp-a" }, parent);
+      var kelpInkB = el("g", { class: "kelp-b" }, parent);
+      line([[672, 916], [665, 884], [675, 855], [667, 827]], s + 86, 0.65, 1.15, "#3c5f50", 0.85, kelpInkA);
+      line([[689, 925], [700, 890], [692, 861], [704, 829]], s + 87, 0.65, 1.1, "#3c5f50", 0.8, kelpInkB);
+      line([[653, 928], [646, 898], [652, 872]], s + 88, 0.65, 0.95, "#3c5f50", 0.75, kelpInkA);
+      line([[711, 929], [718, 904], [712, 882], [722, 859]], s + 89, 0.55, 0.95, "#3c5f50", 0.74, kelpInkA);
+      line([[636, 925], [630, 903], [638, 882]], s + 85, 0.55, 0.85, "#3c5f50", 0.7, kelpInkB);
 
       // Species outlines. These groups toggle with the species class.
       species.forEach(function (sp) {
@@ -606,12 +610,13 @@
       var cx = 274;
       var cy = 769;
       line(ovalPoints(cx, cy + 5, 19, 8, 14, 0).concat([[cx + 19, cy + 5]]), seed, 0.3, 0.85, C.ink, 0.8);
+      var tentacles = el("g", { class: "anemone-tentacles" }, parent);
       for (var i = 0; i < 15; i += 1) {
         var a = (-Math.PI * 0.92) + (i / 14) * Math.PI * 1.84;
         var len = 21 + (i % 3) * 7;
         var ex = cx + Math.cos(a) * len;
         var ey = cy - 8 + Math.sin(a) * len * 0.7;
-        line([[cx + Math.cos(a) * 6, cy - 2 + Math.sin(a) * 4], [cx + Math.cos(a) * 14, cy - 9 + Math.sin(a) * 11], [ex, ey]], seed + i, 0.28, 0.65, C.inkSoft, 0.8);
+        line([[cx + Math.cos(a) * 6, cy - 2 + Math.sin(a) * 4], [cx + Math.cos(a) * 14, cy - 9 + Math.sin(a) * 11], [ex, ey]], seed + i, 0.28, 0.65, C.inkSoft, 0.8, tentacles);
       }
       line([[261, 766], [269, 755], [280, 759], [287, 769]], seed + 20, 0.3, 0.65, C.ink, 0.75);
     }
@@ -693,7 +698,7 @@
       // Anemone
       var anemone = el("g", { "data-species": "anemone" }, parent);
       el("ellipse", { cx: "274", cy: "774", rx: "20", ry: "9", fill: "#9b5e45", opacity: "0.9" }, anemone);
-      var tentacles = el("g", {}, anemone);
+      var tentacles = el("g", { class: "anemone-tentacles" }, anemone);
       for (var t = 0; t < 15; t += 1) {
         var a2 = (-Math.PI * 0.92) + (t / 14) * Math.PI * 1.84;
         var len2 = 21 + (t % 3) * 7;
@@ -747,7 +752,7 @@
       var sunX = 220 + sunT * 400;
       var sunY = 390 - Math.sin(Math.PI * sunT) * 124;
       var starsOpacity = hour >= 18.3 ? clamp((hour - 18.3) / 4.5, 0, 1) : hour <= 6.4 ? clamp((6.4 - hour) / 1.4, 0, 1) * 0.42 : 0;
-      var lampOn = hour >= 16.75 || hour <= 6.5;
+      var lampOn = hour < 6.5 || hour > 16.75;
       var moonOn = hour >= 18.2;
 
       svg.dataset.time = hour.toFixed(3);

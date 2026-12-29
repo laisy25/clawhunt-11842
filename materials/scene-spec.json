@@ -37,7 +37,7 @@
     { "id": "dusk", "start": "16:30", "end": "19:30" },
     { "id": "night", "start": "19:30", "end": "23:00" }
   ],
-  "lamp": { "onBefore": "06:30", "onAfter": "16:45" },
+  "lamp": { "onBefore": "06:30", "onAfter": "16:45", "inclusive": false },
   "lineBoil": { "frames": 3, "fps": 6.5, "reducedMotionFrame": 0 },
   "motion": {
     "egret": "pecks at low water; leaves at high",
@@ -50,7 +50,7 @@
   "layout": {
     "desktop": { "width": 1440, "height": 900, "columns": 3, "scroll": false },
     "tablet": { "width": 1024, "height": 768, "scroll": "vertical only" },
-    "mobile": { "width": 390, "height": 844, "columns": 1, "scroll": "vertical" },
+    "mobile": { "width": 390, "height": 844, "columns": 1, "scroll": "vertical", "readableLegend": true },
     "targetPxMin": 44
   }
 }

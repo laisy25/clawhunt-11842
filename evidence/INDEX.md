@@ -2,8 +2,9 @@
 
 ## 结论
 
-- **46 passed**：41 条参考/数据/布局测试 + 5 条负向控制；`evidence/tests.txt`，日志包含 Python/pytest/Playwright/Chromium/Firefox 版本与 `identify.py` 代码指纹。
-- **CLEAN RUN PASS**：把整个仓库复制到临时目录，重跑 oracle 与 46 条测试，再用本地 HTTP 服务器打开参考页；`evidence/clean-run.txt`。
+- **50 passed**：45 条参考/数据/布局/无障碍测试 + 5 条负向控制；`evidence/tests.txt`，日志包含 Python/pytest/Playwright/Chromium/Firefox 版本与 `identify.py` 代码指纹。
+- **CLEAN RUN PASS**：把整个仓库复制到临时目录，重跑 oracle 与 50 条测试，再用本地 HTTP 服务器打开参考页；`evidence/clean-run.txt`。
+- 最终默认潮时为 **18:15**（15 分钟网格）；这是本交付的最终值，早期草拟的 18:20 不采用。
 - **5/5 负向变体被捕获**：线性插值、错阈值、删键盘、删许可、冻结线抖；`evidence/mutants.txt` 与 `evidence/tests.txt`。
 - **28/28 rubric**：`evidence/rubric-results.json`；视觉项是作者对照最终截图的自检，`evidence/visual-review.md`。
 - **文件级去重**：与公开团队题包 #10718、#9836 的可比内容文件相同哈希 **0**；`evidence/cross-check.txt`。这只证明文件不复制，不声称不可见范围无重复。

@@ -509,6 +509,23 @@ button {
   pointer-events: none;
 }
 
+.plate-legend {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .plate-legend {
+    display: block;
+    margin: 12px 0 0;
+    padding-top: 9px;
+    border-top: 1px solid rgba(30, 42, 42, .28);
+    color: var(--ink-soft);
+    font-family: var(--display);
+    font-size: 12px;
+    line-height: 1.6;
+  }
+}
+
 .plate-caption i {
   color: var(--coral);
   font-style: normal;
@@ -642,11 +659,11 @@ button {
 }
 
 .species-button.is-inactive .species-name {
-  color: rgba(30, 42, 42, .55);
+  color: var(--ink-soft);
 }
 
 .species-button.is-inactive .species-state {
-  color: rgba(30, 42, 42, .5);
+  color: var(--ink-soft);
 }
 
 .species-note {
@@ -1022,6 +1039,7 @@ html[data-plate="true"] #scene {
   }
 
   .stage {
+    display: block;
     margin-top: 26px;
   }
 

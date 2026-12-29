@@ -42,8 +42,9 @@ python tests/oracle.py
 ## 当前验证快照
 
 - 2026-12-29（UTC）：Python 3.14.0、pytest 9.2.0、Playwright 1.62.0、Chromium 151.0.7922.34、Firefox 153.0。
-- `46 passed`（41 条参考与数据/布局测试 + 5 条负向控制），实际输出见 [`evidence/tests.txt`](evidence/tests.txt)。
-- 干净临时副本复跑仍为 `46 passed`；`python -m http.server` 本地静态服务器可打开；`CLEAN RUN PASS`，见 [`evidence/clean-run.txt`](evidence/clean-run.txt)。
+- `50 passed`（45 条参考与数据/布局/无障碍测试 + 5 条负向控制），实际输出见 [`evidence/tests.txt`](evidence/tests.txt)。
+- 干净临时副本复跑仍为 `50 passed`；`python -m http.server` 本地静态服务器可打开；`CLEAN RUN PASS`，见 [`evidence/clean-run.txt`](evidence/clean-run.txt)。
+- 最终交付的默认潮时为 **18:15**，按 15 分钟网格；早期草拟的 18:20 已由 `brief/`、`scene-spec.json`、参考页和测试统一为 18:15。
 - 5 个负向变体（线性插值、错阈值、删键盘、删许可、冻结线抖）都被各自指定的检查捕获。
 - 28 条 rubric 逐条为“是”；V 组是作者对照最终截图的人工自检，不是独立人类评审，见 [`evidence/visual-review.md`](evidence/visual-review.md)。
 - 本轮没有 Safari/WebKit、真机或真实潮汐数据的验证；全部潮位为合成数据。
