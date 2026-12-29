@@ -19,7 +19,7 @@
 | V4 | 是 | 五色见 `plate-style.png`；`#plateGrain`/`#pageGrain` 为静态滤镜；`fillPath(...offprint...)` 产生 1.6/1.15 单位错位；无照片、外部 SVG/PNG、字体文件或 CDN。 |
 | V5 | 是 | `desktop-0500/1200/1800/2300.png` 四时；`test_four_light_phases_and_lamp` 检查 `dawn/day/dusk/night`、窗灯与月亮；`test_lamp_boundaries_are_strict` 复核 06:30/16:45 两个边界为“灭”，前一分钟仍亮。 |
 | V6 | 是 | `egret-head`、`hermit-walk`、`fish-school` 的浏览器计算动画名分别为 `egret-peck`、`hermit-walk`、`fish-swim`；DOM 中 `.anemone-tentacles` 4 组、`.kelp-a`/`.kelp-b` 各 4 组、`.wave-v` 3 组，计算动画为 `anemone-breathe`/`kelp-sway`/`kelp-sway-b`/`wave-drift`。高/低潮截图中白鹭与梭鱼按潮窗退场；海葵触手与两组水草均为慢循环。 |
-| V7 | 是 | 四张三尺寸截图与 `test_waterline_line_label_and_scale_move`：潮线随 h 移动，水位 y 与公式一致，三套波纹切换并慢漂移，潮池在低潮露出、高潮被覆盖。 |
+| V7 | 是 | 四张三尺寸截图与 `test_waterline_line_label_and_scale_move`：潮线随 h 移动，水位 y 与公式一致，三套波纹切换并慢漂移（`alternate`，无循环末回跳），潮池在低潮露出、高潮被覆盖。 |
 | V8 | 是 | `#page-title` 文本“潮线以上”；图版左上有 `TIDAL PLATE / 03`；左侧读数区、紧邻滑块上方的 `#tide-ribbon` 有 37 个点与铜鱼；四时读数与图版标尺随潮时变化；图版内小字加纸色描边，夜间可读。 |
 
 ## 设计上的已知限制

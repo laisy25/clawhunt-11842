@@ -7,7 +7,7 @@
     "materials/scene-spec.json": "09b9ca29fa4962ab2b379af419dd5f8444e7fc7d9fe9ec36c166650add134656",
     "materials/art-direction.md": "a7b5f5147151f7fba5b947adf1c3af710d5e726e74a3d4280aaee10a87304bed",
     "reference/index.html": "bac125b62776549ddcb93cb683acc62e86d1ecd189d6e71e026196046e2bc5f4",
-    "reference/styles.css": "74ddf2d3ea47b7280e5da5dbfe404e0046ea2fb2207cd732421051e7d0d80020",
+    "reference/styles.css": "46b7858a9c35e60d21e9d618206f8faae0d7251c95e908015bca01312e0e2bca",
     "reference/src/tide.js": "510a044d3a1edf76f95173f6e77b36217f72d5dffb086ef4f4672bb2b6957f1d",
     "reference/src/scene.js": "2f76a4ea93515f541e7cb97bc351ea7f666c610cf2ea4da48226c25a2ee56fd8",
     "reference/src/app.js": "8331ea0bf19296185c71d64ae3fee3125d171a12095eee8b303bd2a79fa6d5dc",
@@ -19,6 +19,6 @@
     "brief": "a74fa635284fcefb454908e6cab720f0b2d50a2f8c7ac2d9613cbd744b1111de",
     "tide": "38be236ca9730c0d1d8ff0b2276ed2ae6972ae8c4b6a0effc27f0a0cd27be22b",
     "species": "d5b067f1711d3a72f18af12226936ea06bfe679f551707179bebae040d6a52c1",
-    "combined": "8afe1f1a1074a0c8b089d41dc4bb310acc8998091fd6767a18e303930896cb24"
+    "combined": "3feb7b85b08bf4c5d7e8cc88987f8ed7f5234ea91ba9a29b41f5ce0540edffb8"
   }
 }

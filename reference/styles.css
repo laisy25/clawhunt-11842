@@ -829,7 +829,7 @@ button {
 #scene .anemone-tentacles { transform-box: fill-box; transform-origin: 50% 100%; animation: anemone-breathe 6.8s ease-in-out infinite; }
 #scene .kelp-a { transform-box: fill-box; transform-origin: 50% 100%; animation: kelp-sway 9s ease-in-out infinite; }
 #scene .kelp-b { transform-box: fill-box; transform-origin: 50% 100%; animation: kelp-sway-b 13s ease-in-out infinite; }
-#scene .wave-v { animation: wave-drift 24s linear infinite; }
+#scene .wave-v { animation: wave-drift 24s ease-in-out infinite alternate; }
 
 @keyframes cloud-drift-a { from { transform: translateX(-12px); } to { transform: translateX(20px); } }
 @keyframes cloud-drift-b { from { transform: translateX(18px); } to { transform: translateX(-16px); } }

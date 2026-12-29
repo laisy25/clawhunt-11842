@@ -1,4 +1,4 @@
-clean-run at 2026-12-29T03:33:01.707570+00:00
+clean-run at 2026-12-29T03:55:31.676116+00:00
 python 3.14.0 / Windows-11-10.0.26300-SP0
 
 == oracle ==
@@ -27,12 +27,12 @@ mullet: 0/1/0/0/1
 
 == pytest ==
 ..................................................                       [100%]
-50 passed in 79.62s (0:01:19)
+50 passed in 81.42s (0:01:21)
 
 
 pytest returncode: 0
 
-== local static server http://127.0.0.1:53645/reference/ ==
+== local static server http://127.0.0.1:59347/reference/ ==
 title: 潮线以上 · 望汐湾潮间带走读
 state: {'hour': 18.25, 'height': 0.31093750000000003, 'selected': 'barnacle', 'auto': False, 'reduce': False, 'active': {'barnacle': True, 'chiton': True, 'anemone': True, 'hermit': True, 'egret': True, 'mullet': False}, 'extrema': {'low': {'time': '18:00', 'hour': 18, 'height': 0.28}, 'high': {'time': '12:00', 'hour': 12, 'height': 2.25}}}
 pageerrors: []

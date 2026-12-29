@@ -281,7 +281,8 @@ def test_visual_motion_groups_are_wired(page):
                 anemoneName: names('.anemone-tentacles'),
                 kelpAName: names('.kelp-a'),
                 kelpBName: names('.kelp-b'),
-                waveName: names('.wave-v')
+                waveName: names('.wave-v'),
+                waveDirection: getComputedStyle(document.querySelector('.wave-v')).animationDirection
             };
         }"""
     )
@@ -292,6 +293,7 @@ def test_visual_motion_groups_are_wired(page):
     assert groups["kelpAName"] == "kelp-sway", groups
     assert groups["kelpBName"] == "kelp-sway-b", groups
     assert groups["waveName"] == "wave-drift", groups
+    assert groups["waveDirection"] == "alternate", groups
 
 
 def test_lamp_boundaries_are_strict(page):
