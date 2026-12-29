@@ -1,0 +1,15 @@
+recorded: 2026-12-29T02:48:16.009138+00:00
+python: 3.14.0 / Windows-11-10.0.26300-SP0
+pytest: 9.2.0
+playwright: 1.62.0
+chromium: 151.0.7922.34
+firefox: 153.0
+code fingerprint (identify.py key): c775b7a94005d881ede88d3a9476e951d2d7c10e587320c09cb8bc07579c0ee8
+command: python -m pytest -q -p no:asyncio
+Note: tests were run against the source tree with this fingerprint. The log file itself is evidence only.
+
+== pytest ==
+..............................................                           [100%]
+46 passed in 77.66s (0:01:17)
+
+returncode: 0

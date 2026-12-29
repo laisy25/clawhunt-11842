@@ -1,0 +1,79 @@
+[
+  {
+    "file": "desktop-0500.png",
+    "viewport": [
+      1440,
+      900
+    ],
+    "hour": 5.0
+  },
+  {
+    "file": "desktop-1200.png",
+    "viewport": [
+      1440,
+      900
+    ],
+    "hour": 12.0
+  },
+  {
+    "file": "desktop-1800.png",
+    "viewport": [
+      1440,
+      900
+    ],
+    "hour": 18.0
+  },
+  {
+    "file": "desktop-2300.png",
+    "viewport": [
+      1440,
+      900
+    ],
+    "hour": 23.0
+  },
+  {
+    "file": "desktop-1815.png",
+    "viewport": [
+      1440,
+      900
+    ],
+    "hour": 18.25
+  },
+  {
+    "file": "tablet-1815-full.png",
+    "viewport": [
+      1024,
+      768
+    ],
+    "fullPage": true,
+    "hour": 18.25
+  },
+  {
+    "file": "mobile-1815.png",
+    "viewport": [
+      390,
+      844
+    ],
+    "fullPage": true,
+    "hour": 18.25
+  },
+  {
+    "file": "mobile-1200-mullet.png",
+    "viewport": [
+      390,
+      844
+    ],
+    "fullPage": true,
+    "hour": 12.0,
+    "selected": "mullet"
+  },
+  {
+    "file": "desktop-reduced-motion.png",
+    "viewport": [
+      1440,
+      900
+    ],
+    "reducedMotion": true,
+    "autoDisabled": true
+  }
+]

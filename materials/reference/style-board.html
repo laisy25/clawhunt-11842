@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>潮线以上 · 风格板</title>
+<style>
+  :root { --paper:#f2e8d4; --ink:#1e2a2a; --sea:#2f5b60; --coral:#a53f2a; --gold:#d2a14b; --soft:#4c5953; }
+  * { box-sizing: border-box; }
+  html,body { margin:0; width:800px; height:1000px; overflow:hidden; }
+  body { background: var(--paper); color: var(--ink); font-family:"Songti SC","STSong","SimSun",serif; }
+  .board {
+    position:relative; width:800px; height:1000px; padding:42px 52px 38px;
+    background:
+      radial-gradient(ellipse at 15% 5%, rgba(255,247,226,.72), transparent 50%),
+      linear-gradient(126deg, #f7efdf 0%, #eee1c8 60%, #e8d8bb 100%);
+  }
+  .grain { position:absolute; inset:0; pointer-events:none; opacity:.2; mix-blend-mode:multiply; }
+  .top { display:flex; justify-content:space-between; align-items:flex-start; border-bottom:1px solid rgba(30,42,42,.5); padding-bottom:9px; }
+  .kicker { font-family:"Arial",sans-serif; font-size:8px; letter-spacing:.2em; color:var(--soft); }
+  .top b { font-family:"Arial",sans-serif; font-size:8px; letter-spacing:.16em; color:var(--coral); font-weight:600; }
+  h1 { margin:22px 0 0; font-family:"Kaiti SC","STKaiti","KaiTi",serif; font-weight:400; font-size:92px; line-height:.88; letter-spacing:.08em; }
+  .en { margin:13px 0 0; font-family:"Arial",sans-serif; font-size:9px; letter-spacing:.32em; color:var(--soft); }
+  .lead { margin:18px 0 0; max-width:500px; color:var(--soft); font-family:"Kaiti SC","STKaiti","KaiTi",serif; font-size:18px; line-height:1.5; }
+  .grid { display:grid; grid-template-columns: 1.05fr .95fr; gap:34px; margin-top:33px; }
+  .label { margin:0 0 8px; font-family:"Arial",sans-serif; font-size:8px; letter-spacing:.17em; color:var(--coral); font-weight:600; }
+  .rule { height:1px; background:rgba(30,42,42,.38); margin-bottom:12px; }
+  .swatches { display:flex; gap:8px; margin:5px 0 16px; }
+  .sw { width:55px; }
+  .sw i { display:block; height:46px; border:1px solid rgba(30,42,42,.25); }
+  .sw span { display:block; margin-top:4px; font-family:"Arial",sans-serif; font-size:7px; color:var(--soft); letter-spacing:.02em; }
+  .sw b { display:block; margin-top:1px; font-family:"Kaiti SC","STKaiti","KaiTi",serif; font-size:12px; font-weight:400; }
+  .line-demo { position:relative; margin:7px 0 5px; padding:7px 0 4px; border-top:1px solid rgba(30,42,42,.18); border-bottom:1px solid rgba(30,42,42,.18); }
+  .line-demo svg { display:block; width:100%; height:132px; }
+  .caption { margin:4px 0 0; font-family:"Arial",sans-serif; font-size:7px; line-height:1.7; color:var(--soft); letter-spacing:.05em; }
+  .note { margin:0; color:var(--soft); font-size:11px; line-height:1.65; }
+  .note b { color:var(--ink); font-weight:400; font-family:"Kaiti SC","STKaiti","KaiTi",serif; font-size:14px; }
+  .footer { display:flex; justify-content:space-between; align-items:flex-end; position:absolute; left:52px; right:52px; bottom:28px; border-top:1px solid rgba(30,42,42,.3); padding-top:8px; }
+  .footer span { font-family:"Arial",sans-serif; font-size:7px; letter-spacing:.1em; color:var(--soft); }
+  .seal { width:42px; height:42px; border:1px solid var(--coral); color:var(--coral); display:grid; place-items:center; font-family:"Kaiti SC","STKaiti","KaiTi",serif; font-size:12px; line-height:1.1; text-align:center; transform:rotate(-4deg); }
+</style>
+</head>
+<body>
+<div class="board">
+  <svg class="grain" width="800" height="1000" aria-hidden="true">
+    <filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="3" seed="21"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope=".55"/></feComponentTransfer></filter>
+    <rect width="800" height="1000" filter="url(#n)" opacity=".55"/>
+  </svg>
+  <div class="top"><div class="kicker">盐雾自然史馆 / ART DIRECTION 03</div><b>TIDAL PLATE</b></div>
+  <h1>潮线以上</h1>
+  <p class="en">ABOVE THE TIDE LINE</p>
+  <p class="lead">纸、墨、海三色，留一点套印的错位。手绘不是贴图，是线在呼吸。</p>
+  <div class="grid">
+    <section>
+      <p class="label">INK PALETTE</p><div class="rule"></div>
+      <div class="swatches">
+        <div class="sw"><i style="background:#f2e8d4"></i><span>PAPER<br>#F2E8D4</span><b>纸</b></div>
+        <div class="sw"><i style="background:#1e2a2a"></i><span>INK<br>#1E2A2A</span><b>墨</b></div>
+        <div class="sw"><i style="background:#2f5b60"></i><span>SEA<br>#2F5B60</span><b>海</b></div>
+        <div class="sw"><i style="background:#a53f2a"></i><span>CORAL<br>#A53F2A</span><b>珊瑚</b></div>
+        <div class="sw"><i style="background:#d2a14b"></i><span>LAMP<br>#D2A14B</span><b>灯</b></div>
+      </div>
+      <p class="label">LINE BOIL / 3 DRAWINGS</p><div class="rule"></div>
+      <div class="line-demo">
+        <svg viewBox="0 0 330 132" aria-label="三帧线抖示意">
+          <g fill="none" stroke="#1e2a2a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 53 C44 24 77 17 101 38 C118 53 130 55 150 47 C173 37 199 31 224 45 C243 56 260 72 274 99"/>
+            <path d="M20 70 C48 47 80 42 103 52 C125 62 143 68 163 58 C187 45 209 47 230 59 C252 71 265 85 286 108"/>
+            <path d="M12 83 C43 63 72 55 99 64 C124 72 143 80 167 70 C189 61 211 58 235 71 C254 81 269 91 285 117"/>
+          </g>
+          <g fill="none" stroke="#a53f2a" stroke-width=".75" opacity=".55">
+            <path d="M27 57 C57 31 84 27 105 45 C123 61 137 61 155 52"/>
+            <path d="M29 73 C56 52 86 49 107 59 C128 69 146 74 169 63"/>
+          </g>
+          <g fill="none" stroke="#2f5b60" stroke-width=".75" opacity=".45">
+            <path d="M25 89 C52 68 80 62 104 70 C128 79 148 86 173 75"/>
+          </g>
+          <text x="16" y="126" fill="#4c5953" font-family="Arial" font-size="7" letter-spacing="1.3">6.5 FPS · NO SCALE JUMP · REDUCED MOTION → FRAME 0</text>
+        </svg>
+      </div>
+      <p class="caption">1.2–1.8 unit overprint offset. Paper grain is a static filter.<br>No photographs, no external font files, no gradients as a crutch.</p>
+    </section>
+    <section>
+      <p class="label">PLATE / COMPOSITION</p><div class="rule"></div>
+      <svg viewBox="0 0 300 350" style="display:block;width:100%;margin-bottom:12px" aria-label="图版区域示意">
+        <rect x="8" y="8" width="284" height="334" fill="#f7efdf" stroke="#1e2a2a" stroke-width="1.1"/>
+        <path d="M27 46 C90 30 206 32 273 49 L272 312 C200 326 96 325 27 313 Z" fill="#e9ddc4" stroke="#4c5953" stroke-width=".6"/>
+        <path d="M30 226 C85 204 142 206 188 223 C218 234 246 246 270 262 L270 312 L30 312 Z" fill="#b9a98d"/>
+        <path d="M30 260 C92 241 152 246 205 269 C229 279 251 293 271 301 L271 313 L30 313 Z" fill="#2f5b60" opacity=".45"/>
+        <path d="M47 143 C80 132 105 138 128 150 C147 159 159 157 172 150" fill="none" stroke="#4c5953" stroke-width=".7"/>
+        <circle cx="197" cy="99" r="16" fill="#d2a14b" opacity=".5"/>
+        <text x="28" y="30" fill="#4c5953" font-family="Arial" font-size="7" letter-spacing="1.2">800 × 1000 / 4:5</text>
+        <text x="271" y="328" text-anchor="end" fill="#4c5953" font-family="Arial" font-size="7" letter-spacing="1.1">ART 64..738 / 76..930</text>
+        <line x1="64" y1="28" x2="64" y2="330" stroke="#a53f2a" stroke-width=".6" stroke-dasharray="2 3"/>
+        <line x1="738" y1="28" x2="738" y2="330" stroke="#a53f2a" stroke-width=".6" stroke-dasharray="2 3"/>
+      </svg>
+      <p class="label">THREE WORDS</p><div class="rule"></div>
+      <p class="note"><b>纸</b> 让颜色退一步；<br><b>潮</b> 让水位说话；<br><b>手</b> 让每一根线都留一点误差。</p>
+      <p class="label" style="margin-top:25px">FOUR LIGHTS</p><div class="rule"></div>
+      <p class="caption">晨 / 昼 / 昏 / 夜 → 05:00 / 12:00 / 18:00 / 23:00<br>暖窗灯：06:30 前、16:45 后。<br>潮位：h = 0.28–2.25 m；线 y = 900 − 190 × (h − 0.35)。</p>
+      <div class="seal" style="margin:26px 0 0 auto">望<br>汐</div>
+    </section>
+  </div>
+  <div class="footer"><span>原始素材 · 虚构潮间带 / 合成潮位 / 本单新绘</span><span>ClawHunt #11842 · CC BY 4.0</span></div>
+</div>
+</body>
+</html>

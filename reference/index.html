@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f1e7d3">
+  <title>潮线以上 · 望汐湾潮间带走读</title>
+  <meta name="description" content="一块由合成潮位驱动的离线手绘 SVG 潮间带展台。">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="spread" id="top">
+    <header class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">盐雾自然史馆 <span>/</span> 潮池展厅 03</p>
+      <h1 class="display-title" id="page-title">
+        <span>潮线</span><span>以上</span>
+      </h1>
+      <p class="display-en">ABOVE THE TIDE LINE</p>
+      <p class="epigraph">潮水退一寸，岸就多一种呼吸。</p>
+
+      <div class="readout" aria-label="当前潮时与潮高">
+        <div class="readout-main">
+          <span class="readout-label">潮时</span>
+          <span class="readout-time" id="time-display">18:15</span>
+        </div>
+        <div class="readout-side">
+          <span class="readout-label">潮高</span>
+          <span class="readout-height"><b id="height-display">0.31</b><small>m</small></span>
+          <span class="readout-trend" id="trend-display">涨</span>
+        </div>
+      </div>
+
+      <div class="field-note">
+        <span class="field-note-mark">03</span>
+        <span>望汐湾 <i>·</i> 虚构潮间带 <i>·</i> 小潮日</span>
+      </div>
+
+      <div class="controls">
+        <div class="ribbon-wrap">
+          <svg id="tide-ribbon" viewBox="0 0 300 92" role="img" aria-label="05:00 到 23:00 的合成潮位曲线，铜鱼标记当前时刻">
+            <title>一天里的潮位曲线</title>
+          </svg>
+        </div>
+        <div class="range-wrap">
+          <label class="sr-only" for="time-slider">潮时，从 05:00 到 23:00</label>
+          <input id="time-slider" type="range" min="5" max="23" step="0.25" value="18.25"
+                 aria-valuetext="18:15，潮高 0.31 米，涨潮">
+          <div class="range-ticks" aria-hidden="true">
+            <span>05</span><span>11</span><span>17</span><span>23</span>
+          </div>
+        </div>
+        <div class="button-row">
+          <button type="button" class="quiet-button" id="low-button">低潮 18:00</button>
+          <button type="button" class="quiet-button" id="high-button">高潮 12:00</button>
+          <button type="button" class="quiet-button auto-button" id="auto-button" aria-pressed="false">
+            <span class="auto-mark" aria-hidden="true">›</span><span id="auto-label">随潮</span>
+          </button>
+        </div>
+        <p class="control-foot">合成潮位 05:00–23:00 · 展陈演示，非实测</p>
+      </div>
+    </header>
+
+    <section class="stage" aria-label="潮间带图版">
+      <figure class="plate">
+        <div class="plate-inner">
+          <svg id="scene" viewBox="0 0 800 1000" role="img" aria-labelledby="scene-title scene-desc" data-boil="0"></svg>
+          <span class="plate-caption">图版 03 <i>/</i> 望汐湾潮间带</span>
+        </div>
+        <figcaption id="scene-title" class="sr-only">手绘潮间带图版</figcaption>
+        <p id="scene-desc" class="sr-only">一块会随潮时起落的岩礁：上方是藤壶和石鳖，中间是海葵与寄居蟹，右边有白鹭和涨潮时才出现的梭鱼。拖动潮时可看到潮线升降与物种潮窗变化。</p>
+      </figure>
+    </section>
+
+    <aside class="rail" aria-labelledby="rail-title">
+      <div class="rail-head">
+        <p class="rail-kicker">TIDE WINDOWS</p>
+        <h2 id="rail-title">潮窗</h2>
+        <p class="rail-intro">六种生物，各自等一个高度。</p>
+      </div>
+
+      <div class="species-list" id="species-list" role="list" aria-label="潮窗物种"></div>
+
+      <section class="species-note" id="species-note">
+        <p class="note-kicker" id="note-kicker">01 / HIGH SHORE</p>
+        <h3 id="note-name">藤壶</h3>
+        <p class="note-rule" id="note-rule">h ≤ 2.05 m <span>·</span> 高潮带</p>
+        <p class="note-summary" id="note-summary">壳口四周有一圈细密的接缝。退潮时它关紧壳口，把潮水留在里面；涨潮后蔓足伸出，在水里筛食。</p>
+        <p class="note-window" id="note-window">此刻在潮窗内</p>
+      </section>
+
+      <p class="rail-foot">物种与潮窗为展陈设定<br>不构成实测或科研数据</p>
+    </aside>
+  </main>
+
+  <p id="live" class="sr-only" aria-live="polite" aria-atomic="true"></p>
+
+  <noscript>
+    <p class="noscript">这块图版需要 JavaScript 才能起潮。</p>
+  </noscript>
+
+  <svg class="paper-noise" aria-hidden="true" focusable="false" width="100%" height="100%">
+    <filter id="pageGrain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".82" numOctaves="3" stitchTiles="stitch" seed="17"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer>
+        <feFuncA type="linear" slope=".58" intercept="0"/>
+      </feComponentTransfer>
+    </filter>
+    <rect width="100%" height="100%" filter="url(#pageGrain)" opacity=".24"/>
+  </svg>
+
+  <script src="data/tide.js"></script>
+  <script src="data/species.js"></script>
+  <script src="src/tide.js"></script>
+  <script src="src/scene.js"></script>
+  <script src="src/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+{
+  "task": "潮线以上",
+  "canvas": {
+    "width": 800,
+    "height": 1000,
+    "artRect": [64, 76, 738, 932],
+    "viewBox": "0 0 800 1000",
+    "aspect": "4:5"
+  },
+  "dataset": {
+    "source": "materials/tide.csv",
+    "rows": 37,
+    "start": "05:00",
+    "end": "23:00",
+    "intervalMinutes": 30,
+    "unit": "m",
+    "synthetic": true,
+    "defaultTime": "18:15",
+    "sliderStepMinutes": 15,
+    "interpolation": "Fritsch-Carlson PCHIP (shape preserving, C1)"
+  },
+  "waterline": {
+    "formula": "y = 900 - 190 * (h - 0.35)",
+    "domainMinMetres": 0.28,
+    "domainMaxMetres": 2.25
+  },
+  "release": {
+    "autoSecondsFor05to23": 36,
+    "virtualHoursPerSecond": 0.5,
+    "autoStopsAt": "23:00",
+    "manualInputStopsAuto": true,
+    "pressingAutoAtCloseWrapsTo": "05:00"
+  },
+  "light": [
+    { "id": "dawn", "start": "05:00", "end": "07:30" },
+    { "id": "day", "start": "07:30", "end": "16:30" },
+    { "id": "dusk", "start": "16:30", "end": "19:30" },
+    { "id": "night", "start": "19:30", "end": "23:00" }
+  ],
+  "lamp": { "onBefore": "06:30", "onAfter": "16:45" },
+  "lineBoil": { "frames": 3, "fps": 6.5, "reducedMotionFrame": 0 },
+  "motion": {
+    "egret": "pecks at low water; leaves at high",
+    "hermit": "short sideways walk; hidden in ink at high",
+    "mullet": "school swims in at high; absent at low",
+    "waves": "three visible phases, tied to the tide line",
+    "paperGrain": "static inline SVG filter"
+  },
+  "overprint": { "offsetUnitsMin": 1.2, "offsetUnitsMax": 1.8 },
+  "layout": {
+    "desktop": { "width": 1440, "height": 900, "columns": 3, "scroll": false },
+    "tablet": { "width": 1024, "height": 768, "scroll": "vertical only" },
+    "mobile": { "width": 390, "height": 844, "columns": 1, "scroll": "vertical" },
+    "targetPxMin": 44
+  }
+}
